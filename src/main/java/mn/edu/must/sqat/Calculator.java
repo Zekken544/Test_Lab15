@@ -20,7 +20,16 @@ public final class Calculator {
         return a * b;
     }
 
-    /** Хоёр тооны бүхэл хуваалт. */
+    /**
+     * Хоёр тоог бүхлээр хуваана.
+     * Бутархай хэсгийг тэг рүү чиглүүлэн тасална.
+     * Жишээ нь -7 / 2 = -3.
+     *
+     * @param a хуваагдагч
+     * @param b хуваагч
+     * @return хуваалтын бүхэл үр дүн
+     * @throws IllegalArgumentException хуваагч тэг үед
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");

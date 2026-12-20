@@ -79,8 +79,10 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: тэгээр хуваах")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
                 () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", exception.getMessage());
     }
 
     @Test
@@ -99,5 +101,11 @@ class CalculatorTest {
     @DisplayName("divide: нэгээр хуваах")
     void divideByOne() {
         assertEquals(12, calc.divide(12, 1));
+    }
+
+    @Test
+    @DisplayName("divide: хасах нэгээр хуваах")
+    void divideByNegativeOne() {
+        assertEquals(-12, calc.divide(12, -1));
     }
 }
