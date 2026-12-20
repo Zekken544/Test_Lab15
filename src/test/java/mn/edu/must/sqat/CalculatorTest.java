@@ -108,4 +108,34 @@ class CalculatorTest {
     void divideByNegativeOne() {
         assertEquals(-12, calc.divide(12, -1));
     }
+
+    @Test
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(25, 50), 0.0001);
+    }
+
+    @Test
+    void percentOfZeroDivisor() {
+        assertEquals(0.0, calc.percentOf(10, 0), 0.0001);
+    }
+
+    @Test
+    void percentOfZeroValue() {
+        assertEquals(0.0, calc.percentOf(0, 100), 0.0001);
+    }
+
+    @Test
+    void percentOfNegativeValue() {
+        assertEquals(-25.0, calc.percentOf(-25, 100), 0.0001);
+    }
+
+    @Test
+    void percentOfDecimalResult() {
+        assertEquals(33.333333, calc.percentOf(1, 3), 0.0001);
+    }
+
+    @Test
+    void percentOfGreaterThanHundred() {
+        assertEquals(150.0, calc.percentOf(150, 100), 0.0001);
+    }
 }
